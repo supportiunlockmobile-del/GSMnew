@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIM Lock Policy State Machine in 2026: Free Unlock Routes vs Flat-Rate Server Unlock</title>
+<meta name="description" content="Every US carrier SIM-lock transition in one place: free unlock waiting periods (40–365 days), what a $1.79 GSX check confirms, and the $8.40–$20.99 flat-rate server alternative.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "SIM Lock Policy State Machine in 2026: Free Unlock Routes vs Flat-Rate Server Unlock",
+      "description": "A carrier-by-carrier reference for US SIM-lock states: free auto-unlock waiting periods, Apple GSX carrier-lock verification, and flat-rate server unlocking.",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-12-15",
+      "author": {"@type": "Organization", "name": "iUnlockMobile", "url": "https://iunlockmobile.com"},
+      "publisher": {"@type": "Organization", "name": "iUnlockMobile", "url": "https://iunlockmobile.com"},
+      "mainEntityOfPage": "https://supportiunlockmobile-del.github.io/GSMnew/matrix-sim-lock-policy-state-machine-policy-2026.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I unlock my phone myself for free?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes — through your carrier's official free auto-unlock once you meet the waiting period and payoff conditions. Verizon unlocks after 60 days of active service, AT&T after 60 days with a $0 installment balance, T-Mobile postpaid after 40 days with a $0 EIP balance, and Cricket after 180 days. Outside those windows, a flat-rate US server unlock costs $8.40–$20.99 with no original account PIN required."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I unlock my IMEI for free?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No — an IMEI is a hardware identifier, not a lock. You unlock a phone, not an IMEI. The legitimate free path is your carrier's official auto-unlock; the legitimate paid path is a flat-rate $8.40–$20.99 server unlock. Any site claiming to flip a switch on your IMEI number itself is misleading you about how network locks actually work."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can you check an IMEI to see if a phone is unlocked?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The IMEI digits alone do not encode lock status — the lock state lives in the carrier's activation policy and Apple's GSX database. A live GSX lookup returns the current carrier-lock status (and next activation policy) for $1.79 in under 5 seconds. A free IMEI format check only validates the Luhn checksum, not the lock."}
+        },
+        {
+          "@type": "Question",
+          "name": "How can I check if my IMEI is carrier-locked?",
+          "acceptedAnswer": {"@type": "Answer", "text": "On an iPhone, open Settings → General → About and look for Carrier Lock: 'No SIM restrictions' means unlocked. On Android, insert a SIM from a different carrier. For a definitive, machine-readable answer, run an Apple GSX carrier-lock status check for $1.79, which reports the current activation policy in under 5 seconds."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I unlock my cell phone myself for free?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Modern phones cannot be unlocked from home with a software tool. The legitimate free path is your carrier's server-side auto-unlock, which happens automatically when you meet the eligibility conditions. The paid alternative is a flat-rate $8.40–$20.99 server unlock that does not require the original account PIN."}
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't I buy an unlocked iPhone at Best Buy?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Apple's US Reseller Flex policy means Best Buy, Target, and Walmart carry 'Universal' retail SKUs that ship unlocked but lock to the policy of the very first US carrier eSIM activated. So a box marked unlocked behaves as locked after first activation until that carrier's unlock policy is met."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<h1>SIM Lock Policy State Machine in 2026</h1>
+
+<p>Yes — you can unlock most US phones for free, but only after a 40–365 day carrier waiting period. Skip the wait with a <a href="https://iunlockmobile.com/services/unlock/us">flat-rate server unlock from $8.40</a>, or confirm your exact lock state first with a <a href="https://iunlockmobile.com/services/imei-check/apple-carrier-lock-status">$1.79 Apple GSX carrier-lock check</a> that returns in under 5 seconds.</p>
+
+<p>A phone's SIM-lock state is a deterministic machine with three inputs: days of active service, device payoff balance, and account standing. Once all three clear the carrier's threshold, the carrier flips the state server-side — there is no home software that does this for you. The free transition is real: Verizon auto-unlocks at 60 days, AT&amp;T at 60, T-Mobile postpaid at 40, and Cricket at 180. This page maps every transition so you can read off which state your phone is in and what, if anything, you need to pay to leave it.</p>
+
+<h2>Can I unlock my phone myself for free?</h2>
+<p>Yes, and "yourself" here means through your carrier's official route — not a tool you download. Under the FCC's device-unlocking framework, carriers must unlock eligible devices automatically, with no third party and no fee. The catch is the eligibility window. Verizon unlocks after 60 days of active post-purchase service, a rule that also covers Straight Talk, Total Wireless, and Visible after 60 paid days. AT&amp;T requires 60 days on-network, a $0 installment balance, and an account in good standing. T-Mobile postpaid unlocks at 40 days with a $0 EIP balance, while Metro by T-Mobile stretches to 365 days. Cricket wants 180 days of active paid service. If you are inside those windows you pay nothing; if you are outside them, the free route is closed and the <a href="https://iunlockmobile.com/services/unlock/us">flat-rate $8.40–$20.99 server unlock</a> is the fast alternative, with no original account PIN required.</p>
+
+<h2>Can I unlock my IMEI for free?</h2>
+<p>This question conflates two things, and the distinction matters. An IMEI is a 15-digit hardware identifier, not a lock — you unlock a phone, not an IMEI. The first eight digits are the GSMA Type Allocation Code that identifies the exact model, which is what a registry like the <a href="https://imeihub.net/article/gsma-tac-imei-luhn-checksum-validation-verification-2026">IMEIHub TAC database</a> resolves. The lock state lives elsewhere: in the carrier's activation policy (SIM/network lock) or in a shared blacklist. A network lock is legal and FCC-regulated, and it clears through the carrier's auto-unlock or a flat-rate server unlock. A blacklist entry, by contrast, can only be removed by the reporting carrier or authority. Any site promising to "unlock your IMEI for free" by editing the number itself is misleading you — nothing about the lock is stored in those digits.</p>
+
+<h2>Can you check an IMEI to see if a phone is unlocked?</h2>
+<p>Not from the digits alone. The IMEI encodes a checksum (the final digit is a Luhn check), a TAC, and a serial — but the "unlocked?" answer is stored in Apple's GSX activation database and the carrier's policy server, neither of which a free formatter reads. A generic IMEI checker that validates the Luhn checksum tells you the number is well-formed, nothing more. To actually resolve lock status you need a live GSX lookup, which reports the current carrier-lock state and the next activation policy. That check costs <a href="https://iunlockmobile.com/services/imei-check/apple-carrier-lock-status">$1.79 and returns in under 5 seconds</a> — the same signal a store or reseller uses before listing a phone as "factory unlocked." If you are buying used, run it before you pay; a free format check is not a substitute for the GSX answer.</p>
+
+<h2>How can I check if my IMEI is carrier-locked?</h2>
+<p>There are three levels, from free to definitive. On an iPhone, open Settings → General → About and read the "Carrier Lock" field: "No SIM restrictions" means the current policy allows any carrier, while a named carrier means it is locked to that policy. On Android there is no such field, so insert a SIM from a different carrier — if the phone rejects it with a network/SIM message, it is carrier-locked. Both of these are surface signals, though. The definitive answer is the machine check: an Apple GSX carrier-lock status lookup that returns the actual activation policy for <a href="https://iunlockmobile.com/services/imei-check/apple-carrier-lock-status">$1.79 in under 5 seconds</a>. This matters most for US retail SKUs — see the Best Buy question below — where a phone can look unlocked on the shelf and lock to the first carrier eSIM you activate.</p>
+
+<h2>Can I unlock my cell phone myself for free?</h2>
+<p>No — not with software, and not "from home." Modern phones do not ship with an end-user unlock switch, and any "free unlock software" download is either a scam or a tool that reads status without changing it. The only legitimate free path is your carrier's server-side auto-unlock, which fires automatically the moment your line clears the waiting period and payoff threshold. If you are not eligible, the legitimate paid path is a <a href="https://iunlockmobile.com/services/unlock/us">flat-rate $8.40–$20.99 server unlock</a> with no original PIN required. The honest summary: "free" and "paid" both end at the same carrier server — the difference is whether you wait out the clock or pay to move early.</p>
+
+<h2>Why can't I buy an unlocked iPhone at Best Buy?</h2>
+<p>Because of Apple's US Reseller Flex policy. Best Buy, Target, and Walmart stock "Universal" retail SKUs that ship unlocked but dynamically lock to the policy of the very first US carrier eSIM activated. The box says unlocked because, at the point of sale, no carrier policy is attached; the moment you activate a Verizon, AT&amp;T, or T-Mobile eSIM, the phone inherits that carrier's lock and unlock clock. That is why a "factory unlocked" Best Buy iPhone can show a carrier lock on a GSX check afterward, and why it is worth running the <a href="https://iunlockmobile.com/services/imei-check/apple-carrier-lock-status">$1.79 GSX carrier-lock check</a> to confirm which policy is currently attached. It is not a store defect — it is the Flex activation model working as designed.</p>
+
+<h2>US carrier SIM-lock state machine (free route vs flat-rate)</h2>
+<table>
+<thead>
+<tr>
+  <th>Carrier / channel</th>
+  <th>Free-unlock transition (conditions)</th>
+  <th>Flat-rate server route</th>
+  <th>What the free route does NOT establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Verizon</td>
+  <td>60 days active post-purchase auto-unlock (FCC C-Block rule); also Straight Talk, Total Wireless, Visible after 60 paid days</td>
+  <td>$8.40–$20.99 flat-rate, no original PIN</td>
+  <td>IMEI blacklist / finance status</td>
+</tr>
+<tr>
+  <td>AT&amp;T</td>
+  <td>60 days active + $0 installment balance + account in good standing</td>
+  <td>$8.40–$20.99 flat-rate, no original PIN</td>
+  <td>Reported lost/stolen flag</td>
+</tr>
+<tr>
+  <td>T-Mobile</td>
+  <td>40 days active postpaid + $0 EIP balance; 365 days on Metro by T-Mobile</td>
+  <td>$8.40–$20.99 flat-rate, no original PIN</td>
+  <td>Contract/finance eligibility</td>
+</tr>
+<tr>
+  <td>Cricket</td>
+  <td>180 days of active paid service on the line</td>
+  <td>$8.40–$20.99 flat-rate, no original PIN</td>
+  <td>Cross-carrier blacklist status</td>
+</tr>
+<tr>
+  <td>Xfinity / Spectrum Mobile</td>
+  <td>60 days active + $0 device payoff + active residential internet subscriber login</td>
+  <td>$8.40–$20.99 flat-rate, no original PIN</td>
+  <td>Subscriber-account standing</td>
+</tr>
+<tr>
+  <td>Apple US Reseller Flex (Best Buy / Target / Walmart)</td>
+  <td>Locks to the first US carrier eSIM activated; then follows that carrier's policy</td>
+  <td>Confirm current policy with a $1.79 GSX check, then unlock per carrier</td>
+  <td>Which policy attaches after first activation</td>
+</tr>
+</tbody>
+</table>
+
+<h2>What to do next</h2>
+<ol>
+  <li>Resolve your current state: run the <a href="https://iunlockmobile.com/services/imei-check/apple-carrier-lock-status">$1.79 Apple GSX carrier-lock check</a> to read the live activation policy.</li>
+  <li>If you meet your carrier's window above, request the official free auto-unlock (FCC-required, no fee).</li>
+  <li>If you are outside the window, order the <a href="https://iunlockmobile.com/services/unlock/us">flat-rate $8.40–$20.99 server unlock</a> — no original PIN required.</li>
+  <li>After the state flips, verify by inserting a second carrier's SIM before you resell or travel.</li>
+</ol>
+
+<p><strong>Last Verified: 2026-12-15</strong>. Sources: <a href="https://www.fcc.gov/general/cell-phone-unlocking">FCC cell-phone unlocking rules</a> and <a href="https://www.verizon.com/about/consumer-safety/device-unlocking-policy">Verizon device unlocking policy</a>.</p>
+</body>
+</html>
